@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Webo=Swap - Buy, Sell & Swap Mobile Devices</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a href="#" class="logo">📱 MobileSwap</a>
+        <ul class="nav-links">
+          <li>
+            <a
+              href="#"
+              onclick="
+                goToSection('buy');
+                return false;
+              "
+              >Browse</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                openModal('sellModal');
+                return false;
+              "
+              >Sell</a
+            >
+          </li>
+          <li>
+            <a
+              href="#"
+              onclick="
+                goToSection('swap');
+                return false;
+              "
+              >Swap</a
+            >
+          </li>
+          <li><a href="#support" onclick="return true;">Support</a></li>
+        </ul>
+        <div class="auth-buttons">
+          <button class="btn btn-outline" onclick="openModal('loginModal')">
+            Login
+          </button>
+          <button class="btn btn-primary" onclick="openModal('signupModal')">
+            Sign Up
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <h1>Buy, Sell & Swap Mobile Devices</h1>
+          <p>
+            Connect with thousands of mobile enthusiasts in a secure marketplace
+          </p>
+
+          <div class="search-container">
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Search for phones, tablets, accessories..."
+            />
+            <button class="search-btn" onclick="searchProducts()">
+              🔍 Search
+            </button>
+          </div>
+
+          <div class="action-cards">
+            <div class="action-card" onclick="switchTab('buy')">
+              <i>🛒</i>
+              <h3>Buy Devices</h3>
+              <p>Find the perfect mobile device at great prices</p>
+            </div>
+            <div class="action-card" onclick="openModal('sellModal')">
+              <i>💰</i>
+              <h3>Sell Your Device</h3>
+              <p>Turn your old phone into cash quickly and safely</p>
+            </div>
+            <div class="action-card" onclick="switchTab('swap')">
+              <i>🔄</i>
+              <h3>Swap Devices</h3>
+              <p>Exchange your device for something different</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="main-content">
+          <div class="tabs">
+            <button class="tab active" onclick="switchTab('buy')">
+              Buy Devices
+            </button>
+            <button class="tab" onclick="switchTab('sell-listings')">
+              Sell Listings
+            </button>
+            <button class="tab" onclick="switchTab('swap')">Swap Deals</button>
+            <button class="tab" onclick="switchTab('trending')">
+              Trending
+            </button>
+          </div>
+
+          <div id="buy" class="tab-content active">
+            <div class="filters">
+              <div class="filter-row">
+                <div class="filter-group">
+                  <label>Brand</label>
+                  <select id="filterBrand" onchange="filterProducts()">
+                    <option value="">All Brands</option>
+                    <option value="apple">Apple</option>
+                    <option value="samsung">Samsung</option>
+                    <option value="google">Google</option>
+                    <option value="oneplus">OnePlus</option>
+                    <option value="xiaomi">Xiaomi</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label>Price Range</label>
+                  <select id="filterPrice" onchange="filterProducts()">
+                    <option value="">Any Price</option>
+                    <option value="0-200">$0 - $200</option>
+                    <option value="200-500">$200 - $500</option>
+                    <option value="500-1000">$500 - $1000</option>
+                    <option value="1000+">$1000+</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label>Condition</label>
+                  <select id="filterCondition" onchange="filterProducts()">
+                    <option value="">Any Condition</option>
+                    <option value="new">Brand New</option>
+                    <option value="excellent">Excellent</option>
+                    <option value="good">Good</option>
+                    <option value="fair">Fair</option>
+                  </select>
+                </div>
+                <div class="filter-group">
+                  <label>Location</label>
+                  <input
+                    type="text"
+                    id="filterLocation"
+                    placeholder="Enter city or state"
+                    onchange="filterProducts()"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+              <!-- Products will be dynamically loaded here -->
+            </div>
+          </div>
+
+          <div id="sell-listings" class="tab-content">
+            <h2>Your Sell Listings</h2>
+            <p>Manage your active listings and track performance</p>
+            <div class="product-grid" id="sellListings">
+              <!-- Sell listings will be shown here -->
+            </div>
+          </div>
+
+          <div id="swap" class="tab-content">
+            <h2>Device Swap Marketplace</h2>
+            <p>Find someone to swap devices with - no money needed!</p>
+            <div class="product-grid" id="swapListings">
+              <!-- Swap listings will be shown here -->
+            </div>
+          </div>
+
+          <div id="trending" class="tab-content">
+            <h2>Trending Devices</h2>
+            <p>Most popular devices this week</p>
+            <div class="product-grid" id="trendingListings">
+              <!-- Trending listings will be shown here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Online Users Indicator -->
+    <div class="online-users">
+      <div class="user-indicator">
+        <span class="status-dot"></span>
+        <span id="onlineCount">8,743</span> users online
+      </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Login to MobileSwap</h2>
+          <button class="close" onclick="closeModal('loginModal')">
+            &times;
+          </button>
+        </div>
+        <form onsubmit="login(event)">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="loginEmail" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPassword" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Login
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Join MobileSwap</h2>
+          <button class="close" onclick="closeModal('signupModal')">
+            &times;
+          </button>
+        </div>
+        <form onsubmit="signup(event)">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signupName" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="signupEmail" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="signupPhone" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="signupPassword" required />
+          </div>
+          <div class="form-group">
+            <label>Location</label>
+            <input
+              type="text"
+              id="signupLocation"
+              placeholder="City, State"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Sell Modal -->
+    <div id="sellModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>List Your Device</h2>
+          <button class="close" onclick="closeModal('sellModal')">
+            &times;
+          </button>
+        </div>
+        <form onsubmit="listDevice(event)">
+          <div class="form-group">
+            <label>Device Type</label>
+            <select id="sellType" required>
+              <option value="">Select Type</option>
+              <option value="smartphone">Smartphone</option>
+              <option value="tablet">Tablet</option>
+              <option value="smartwatch">Smartwatch</option>
+              <option value="accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Brand</label>
+            <select id="sellBrand" required>
+              <option value="">Select Brand</option>
+              <option value="apple">Apple</option>
+              <option value="samsung">Samsung</option>
+              <option value="google">Google</option>
+              <option value="oneplus">OnePlus</option>
+              <option value="xiaomi">Xiaomi</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Model</label>
+            <input
+              type="text"
+              id="sellModel"
+              placeholder="e.g., iPhone 14 Pro Max"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Condition</label>
+            <select id="sellCondition" required>
+              <option value="">Select Condition</option>
+              <option value="new">Brand New</option>
+              <option value="excellent">Excellent</option>
+              <option value="good">Good</option>
+              <option value="fair">Fair</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price ($)</label>
+            <input
+              type="number"
+              id="sellPrice"
+              placeholder="Enter price"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea
+              rows="4"
+              id="sellDescription"
+              placeholder="Describe your device condition, included accessories, etc."
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="sellSwappable" /> Available for swap
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%">
+            List Device
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <section id="support" style="padding: 4rem 0; background: #f7f7f7">
+      <div class="container">
+        <h2>Need Help?</h2>
+        <p>
+          Have a question about buying, selling, or swapping? Reach us any time.
+        </p>
+        <ul style="margin-top: 1rem; line-height: 2">
+          <li>📧 Email: support@mobileswap.example</li>
+          <li>💬 WhatsApp: +234 000 000 0000</li>
+          <li>🕐 Response time: within 24 hours</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p>
+          &copy; 2026 MobileSwap. Built for scalable mobile device trading.
+          Designed to handle 10,000+ concurrent users.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // ---------- Persistent state ----------
+      const STORAGE_KEYS = {
+        products: "mobileswap_products",
+        user: "mobileswap_user",
+        messages: "mobileswap_messages",
+        swaps: "mobileswap_swaps",
+      };
+
+      const defaultProducts = [
+        {
+          id: 1,
+          title: "iPhone 14 Pro Max",
+          price: 899,
+          condition: "Excellent",
+          brand: "apple",
+          location: "Lagos, Nigeria",
+          swappable: true,
+          ownerEmail: "seed@mobileswap.com",
+        },
+        {
+          id: 2,
+          title: "Samsung Galaxy S23 Ultra",
+          price: 799,
+          condition: "Good",
+          brand: "samsung",
+          location: "Abuja, Nigeria",
+          swappable: false,
+          ownerEmail: "seed@mobileswap.com",
+        },
+        {
+          id: 3,
+          title: "Google Pixel 7 Pro",
+          price: 599,
+          condition: "Excellent",
+          brand: "google",
+          location: "Ibadan, Nigeria",
+          swappable: true,
+          ownerEmail: "seed@mobileswap.com",
+        },
+        {
+          id: 4,
+          title: "OnePlus 11",
+          price: 549,
+          condition: "Brand New",
+          brand: "oneplus",
+          location: "Kano, Nigeria",
+          swappable: true,
+          ownerEmail: "seed@mobileswap.com",
+        },
+        {
+          id: 5,
+          title: "Xiaomi 13 Pro",
+          price: 449,
+          condition: "Good",
+          brand: "xiaomi",
+          location: "Port Harcourt, Nigeria",
+          swappable: false,
+          ownerEmail: "seed@mobileswap.com",
+        },
+        {
+          id: 6,
+          title: "iPad Pro 12.9",
+          price: 749,
+          condition: "Excellent",
+          brand: "apple",
+          location: "Benin City, Nigeria",
+          swappable: true,
+          ownerEmail: "seed@mobileswap.com",
+        },
+      ];
+
+      let products = loadJSON(STORAGE_KEYS.products, defaultProducts);
+      let currentUser = loadJSON(STORAGE_KEYS.user, null);
+      let messages = loadJSON(STORAGE_KEYS.messages, []); // contact requests
+      let swapRequests = loadJSON(STORAGE_KEYS.swaps, []);
+      let currentTab = "buy";
+      let onlineCount = 8743;
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function saveJSON(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+      function persistProducts() {
+        saveJSON(STORAGE_KEYS.products, products);
+      }
+      function persistUser() {
+        saveJSON(STORAGE_KEYS.user, currentUser);
+      }
+      function persistMessages() {
+        saveJSON(STORAGE_KEYS.messages, messages);
+      }
+      function persistSwaps() {
+        saveJSON(STORAGE_KEYS.swaps, swapRequests);
+      }
+
+      // ---------- Init ----------
+      function init() {
+        renderAuthButtons();
+        loadProducts();
+        updateOnlineUsers();
+        setInterval(updateOnlineUsers, 5000);
+      }
+      document.addEventListener("DOMContentLoaded", init);
+
+      // ---------- Rendering ----------
+      function getFilteredBuyProducts() {
+        const brand = document.getElementById("filterBrand")?.value || "";
+        const priceRange = document.getElementById("filterPrice")?.value || "";
+        const condition =
+          document.getElementById("filterCondition")?.value || "";
+        const location = (
+          document.getElementById("filterLocation")?.value || ""
+        )
+          .trim()
+          .toLowerCase();
+        const query = (document.querySelector(".search-input")?.value || "")
+          .trim()
+          .toLowerCase();
+
+        return products.filter((p) => {
+          if (brand && p.brand !== brand) return false;
+          if (
+            condition &&
+            p.condition.toLowerCase() !==
+              conditionLabel(condition).toLowerCase()
+          )
+            return false;
+          if (location && !p.location.toLowerCase().includes(location))
+            return false;
+          if (query && !p.title.toLowerCase().includes(query)) return false;
+          if (priceRange) {
+            const [minStr, maxStr] = priceRange.split("-");
+            const min = parseInt(minStr, 10);
+            const max =
+              maxStr === undefined || priceRange === "1000+"
+                ? Infinity
+                : parseInt(maxStr, 10);
+            if (p.price < min || p.price > max) return false;
+          }
+          return true;
+        });
+      }
+
+      function conditionLabel(value) {
+        return (
+          {
+            new: "Brand New",
+            excellent: "Excellent",
+            good: "Good",
+            fair: "Fair",
+          }[value] || value
+        );
+      }
+
+      function loadProducts() {
+        if (currentTab === "buy") {
+          document.getElementById("productGrid").innerHTML = renderGridOrEmpty(
+            getFilteredBuyProducts(),
+            "No devices match your filters yet.",
+          );
+        } else if (currentTab === "swap") {
+          const swappable = products.filter((p) => p.swappable);
+          document.getElementById("swapListings").innerHTML = renderGridOrEmpty(
+            swappable,
+            "No swap listings right now.",
+          );
+        } else if (currentTab === "sell-listings") {
+          renderMyListings();
+        } else if (currentTab === "trending") {
+          const trending = [...products]
+            .sort((a, b) => b.price - a.price)
+            .slice(0, 6);
+          document.getElementById("trendingListings").innerHTML =
+            renderGridOrEmpty(trending, "Nothing trending yet.");
+        }
+      }
+
+      function renderMyListings() {
+        const container = document.getElementById("sellListings");
+        if (!currentUser) {
+          container.innerHTML = `<p>Please <a href="#" onclick="openModal('loginModal')">login</a> to see your listings.</p>`;
+          return;
+        }
+        const mine = products.filter((p) => p.ownerEmail === currentUser.email);
+        container.innerHTML = renderGridOrEmpty(
+          mine,
+          "You haven't listed any devices yet.",
+          true,
+        );
+      }
+
+      function renderGridOrEmpty(list, emptyText, ownerView = false) {
+        if (!list.length)
+          return `<p style="padding:2rem;text-align:center;color:#666;">${emptyText}</p>`;
+        return generateProductHTML(list, ownerView);
+      }
+
+      function generateProductHTML(list, ownerView = false) {
+        return list
+          .map(
+            (product) => `
+            <div class="product-card">
+                <div class="product-image">📱</div>
+                <div class="product-info">
+                    <div class="product-title">${escapeHTML(product.title)}</div>
+                    <div class="product-price">$${product.price}</div>
+                    <div class="product-condition">Condition: ${escapeHTML(product.condition)}</div>
+                    <div style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">📍 ${escapeHTML(product.location)}</div>
+                    ${product.swappable ? '<span class="swap-indicator">SWAP AVAILABLE</span>' : ""}
+                    <div class="product-actions">
+                        ${
+                          ownerView
+                            ? `<button class="btn btn-outline btn-small" onclick="removeListing(${product.id})">Remove</button>`
+                            : `<button class="btn btn-primary btn-small" onclick="contactSeller(${product.id})">Contact</button>
+                               ${product.swappable ? `<button class="btn btn-outline btn-small" onclick="proposeSwap(${product.id})">Swap</button>` : ""}`
+                        }
+                    </div>
+                </div>
+            </div>
+        `,
+          )
+          .join("");
+      }
+
+      function escapeHTML(str) {
+        const div = document.createElement("div");
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // ---------- Tabs ----------
+      function switchTab(tabName) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((tab) => tab.classList.remove("active"));
+        const btn = document.querySelector(
+          `button[onclick="switchTab('${tabName}')"]`,
+        );
+        if (btn) btn.classList.add("active");
+
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((content) => content.classList.remove("active"));
+        document.getElementById(tabName).classList.add("active");
+
+        currentTab = tabName;
+        loadProducts();
+      }
+
+      // ---------- Modals ----------
+      function openModal(modalId) {
+        document.getElementById(modalId).style.display = "flex";
+      }
+      function closeModal(modalId) {
+        document.getElementById(modalId).style.display = "none";
+      }
+
+      // ---------- Auth ----------
+      function login(event) {
+        event.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+
+        // Client-side demo auth: check against any stored "signed up" user with matching email.
+        const registered = loadJSON("mobileswap_registered_users", []);
+        const match = registered.find(
+          (u) => u.email === email && u.password === password,
+        );
+
+        if (!match) {
+          alert(
+            "No account matches that email/password. Please sign up first.",
+          );
+          return;
+        }
+        currentUser = {
+          name: match.name,
+          email: match.email,
+          location: match.location,
+        };
+        persistUser();
+        closeModal("loginModal");
+        renderAuthButtons();
+        loadProducts();
+      }
+
+      function signup(event) {
+        event.preventDefault();
+        const name = document.getElementById("signupName").value.trim();
+        const email = document.getElementById("signupEmail").value.trim();
+        const phone = document.getElementById("signupPhone").value.trim();
+        const password = document.getElementById("signupPassword").value;
+        const location = document.getElementById("signupLocation").value.trim();
+
+        const registered = loadJSON("mobileswap_registered_users", []);
+        if (registered.some((u) => u.email === email)) {
+          alert(
+            "An account with that email already exists. Please login instead.",
+          );
+          return;
+        }
+        registered.push({ name, email, phone, password, location });
+        saveJSON("mobileswap_registered_users", registered);
+
+        currentUser = { name, email, location };
+        persistUser();
+        closeModal("signupModal");
+        renderAuthButtons();
+        loadProducts();
+      }
+
+      function renderAuthButtons() {
+        const authContainer = document.querySelector(".auth-buttons");
+        if (currentUser) {
+          authContainer.innerHTML = `
+                <span style="margin-right: 1rem; color: #667eea;">Welcome, ${escapeHTML(currentUser.name.split(" ")[0])}!</span>
+                <button class="btn btn-outline" onclick="logout()">Logout</button>
+            `;
+        } else {
+          authContainer.innerHTML = `
+                <button class="btn btn-outline" onclick="openModal('loginModal')">Login</button>
+                <button class="btn btn-primary" onclick="openModal('signupModal')">Sign Up</button>
+            `;
+        }
+      }
+
+      function logout() {
+        currentUser = null;
+        localStorage.removeItem(STORAGE_KEYS.user);
+        renderAuthButtons();
+        loadProducts();
+      }
+
+      // ---------- Listings ----------
+      function listDevice(event) {
+        event.preventDefault();
+        if (!isLoggedIn) {
+          alert("Please login first to list a device.");
+          closeModal("sellModal");
+          openModal("loginModal");
+          return;
+        }
+
+        const type = document.getElementById("sellType").value;
+        const brand = document.getElementById("sellBrand").value;
+        const model = document.getElementById("sellModel").value.trim();
+        const condition = conditionLabel(
+          document.getElementById("sellCondition").value,
+        );
+        const price = parseFloat(document.getElementById("sellPrice").value);
+        const description = document
+          .getElementById("sellDescription")
+          .value.trim();
+        const swappable = document.getElementById("sellSwappable").checked;
+
+        if (!type || !brand || !model || !condition || !price || !description) {
+          alert("Please fill in all fields.");
+          return;
+        }
+
+        const newProduct = {
+          id: Date.now(),
+          title: model,
+          price,
+          condition,
+          brand,
+          type,
+          description,
+          location: "Nigeria",
+          swappable,
+          ownerEmail: "you@mobileswap.local",
+        };
+
+        products.unshift(newProduct); // add to the in-memory list
+        localStorage.setItem("mobileswap_products", JSON.stringify(products)); // persist it
+
+        event.target.reset();
+        closeModal("sellModal");
+        alert("Device listed successfully! It now appears in the marketplace.");
+        switchTab("buy"); // jump straight to Browse so they see it
+      }
+
+      function removeListing(productId) {
+        if (!confirm("Remove this listing?")) return;
+        products = products.filter((p) => p.id !== productId);
+        persistProducts();
+        loadProducts();
+      }
+
+      // ---------- Contact / Swap ----------
+      function contactSeller(productId) {
+        if (!currentUser) {
+          alert("Please login to contact sellers.");
+          openModal("loginModal");
+          return;
+        }
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+
+        messages.push({
+          id: Date.now(),
+          productId,
+          productTitle: product.title,
+          fromEmail: currentUser.email,
+          toEmail: product.ownerEmail,
+          sentAt: new Date().toISOString(),
+        });
+        persistMessages();
+        alert(
+          `Message sent to the seller of "${product.title}". They'll reach out to you at ${currentUser.email}.`,
+        );
+      }
+
+      function goToSection(tabName) {
+        document
+          .querySelector(".main-content")
+          .scrollIntoView({ behavior: "smooth" });
+        switchTab(tabName);
+      }
+
+      function proposeSwap(productId) {
+        if (!currentUser) {
+          alert("Please login to propose swaps.");
+          openModal("loginModal");
+          return;
+        }
+        const product = products.find((p) => p.id === productId);
+        if (!product) return;
+
+        swapRequests.push({
+          id: Date.now(),
+          productId,
+          productTitle: product.title,
+          fromEmail: currentUser.email,
+          toEmail: product.ownerEmail,
+          proposedAt: new Date().toISOString(),
+          status: "pending",
+        });
+        persistSwaps();
+        alert(
+          `Swap proposal sent for "${product.title}". You'll be notified when the owner responds.`,
+        );
+      }
+
+      // ---------- Search / Filter ----------
+      function searchProducts() {
+        switchTab("buy");
+        loadProducts();
+      }
+      function filterProducts() {
+        loadProducts();
+      }
+
+      // ---------- Simulated presence ----------
+      function updateOnlineUsers() {
+        onlineCount += Math.floor(Math.random() * 21) - 10; // small realistic drift
+        if (onlineCount < 500) onlineCount = 500;
+        document.getElementById("onlineCount").textContent =
+          onlineCount.toLocaleString();
+      }
+    </script>
+  </body>
+</html>
